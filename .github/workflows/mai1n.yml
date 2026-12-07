@@ -7,8 +7,10 @@ jobs:
     steps:
       - name: Start Proxy and Tunnel
         run: |
-          docker run -d -p 8080:8080 titaniumnetworkdev/ultraviolet-static:latest
-          sleep 10
+          npx --yes localtunnel --port 8080 &
+          npx --yes node-unblocker-example || (git clone https://github.com && cd node-unblocker && npm install && node examples/express/index.js) &
+          sleep 15
           npx --yes cloudflared tunnel --url http://localhost:8080
+
 
 
