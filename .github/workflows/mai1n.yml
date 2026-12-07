@@ -1,12 +1,14 @@
-name: Cloud Browser
+name: Web Proxy
 on: push
 
 jobs:
-  run-browser:
+  run-proxy:
     runs-on: ubuntu-latest
     steps:
-      - name: Start Browser and Tunnel
+      - name: Start Proxy and Tunnel
         run: |
-          docker run -d -p 6901:6901 -e VNC_PW=password kasmweb/chromium:1.15.0
-          sleep 20
-          npx --yes cloudflared tunnel --url https://localhost:6901 --no-tls-verify
+          docker run -d -p 8080:8080 titaniumnetworkdev/ultraviolet-static:latest
+          sleep 10
+          npx --yes cloudflared tunnel --url http://localhost:8080
+
+
