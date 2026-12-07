@@ -1,0 +1,17 @@
+name: Cloud Browser
+on: workflow_dispatch
+
+jobs:
+  run-browser:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Start Kasm Chromium
+        run: |
+          docker run -d -p 6901:6901 -e VNC_PW=password kasmweb/chromium:1.15.0
+          sleep 15
+
+      - name: Start Cloudflare Tunnel
+        run: |
+          wget -q https://github.com
+          chmod +x cloudflared-linux-amd64
+          ./cloudflared-linux-amd64 tunnel --url https://localhost:6901 --no-tls-verify
